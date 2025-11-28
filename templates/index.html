@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - Professional Weather App</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'deep-purple': '#1a0b2e',
+                        'royal-purple': '#2d1b4e',
+                        'electric-blue': '#3d5af1',
+                        'sky-blue': '#4facfe',
+                        'amber-gold': '#ffa726',
+                        'sunset-orange': '#ff6b35',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 bg-gradient-to-br from-deep-purple via-royal-purple to-electric-blue -z-10">
+        <div class="absolute inset-0 opacity-30">
+            <div
+                class="absolute top-20 left-20 w-96 h-96 bg-electric-blue rounded-full mix-blend-multiply filter blur-3xl animate-blob">
+            </div>
+            <div
+                class="absolute top-40 right-20 w-96 h-96 bg-sky-blue rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000">
+            </div>
+            <div
+                class="absolute bottom-20 left-1/2 w-96 h-96 bg-amber-gold rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <header class="max-w-7xl mx-auto mb-8">
+            <div class="glass-card p-6 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2 tracking-tight">
+                    Weather<span class="text-amber-gold">Forecast</span>
+                </h1>
+                <p class="text-gray-300 text-sm sm:text-base">Professional weather insights at your fingertips</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <div class="max-w-7xl mx-auto mb-8">
+            <div class="glass-card p-6">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Select Country</label>
+                        <select id="countrySelect"
+                            class="w-full px-6 py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-gold focus:border-transparent transition-all backdrop-blur-sm appearance-none cursor-pointer"
+                            style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em 1.5em; padding-right: 3rem;">
+                            <option value="">Select Country</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Select City</label>
+                        <select id="citySelect"
+                            class="w-full px-6 py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-gold focus:border-transparent transition-all backdrop-blur-sm appearance-none cursor-pointer"
+                            style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.5em 1.5em; padding-right: 3rem;">
+                            <option value="">Select City</option>
+                        </select>
+                    </div>
+                    <button id="searchBtn"
+                        class="px-8 py-4 bg-gradient-to-r from-amber-gold to-sunset-orange text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-amber-gold/50 transition-all duration-300 transform hover:scale-105 self-end">
+                        Search Weather
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden max-w-7xl mx-auto">
+            <div class="glass-card p-12 text-center">
+                <div
+                    class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-amber-gold border-t-transparent">
+                </div>
+                <p class="text-white mt-4 text-lg">Fetching weather data...</p>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="hidden max-w-7xl mx-auto">
+            <div class="glass-card p-8 text-center border-2 border-red-500/50">
+                <svg class="w-16 h-16 text-red-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <p id="errorMessage" class="text-red-300 text-lg"></p>
+            </div>
+        </div>
+
+        <!-- Weather Content -->
+        <div id="weatherContent" class="hidden max-w-7xl mx-auto space-y-8">
+            <!-- Current Weather Card -->
+            <div id="currentWeather" class="glass-card p-8 fade-in">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+
+            <!-- 24-Hour Forecast -->
+            <div class="glass-card p-8 fade-in">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-8 h-8 mr-3 text-amber-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    24-Hour Forecast
+                </h2>
+                <div id="hourlyForecast" class="overflow-x-auto custom-scrollbar">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast -->
+            <div class="glass-card p-8 fade-in">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-8 h-8 mr-3 text-amber-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                        </path>
+                    </svg>
+                    7-Day Forecast
+                </h2>
+                <div id="weeklyForecast" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
